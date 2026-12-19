@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rankers Academy | Class 10</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#101d3a;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#ffc857}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 17px;font-weight:bold}
+.login{background:#ffc857;color:#14213d}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#101d3a,#234c85);color:white}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:650px;margin-bottom:15px}
+.hero p{font-size:18px;line-height:1.6;color:#dce8ff}
+.hero button{margin-top:24px;background:#ffc857;color:#14213d}
+main{max-width:1150px;margin:auto;padding:40px 20px}
+.section-title{font-size:27px;margin-bottom:10px}
+.sub{color:#68738a;margin-bottom:24px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.filters button{background:white;border:1px solid #dce2ed;color:#26344d}
+.filters button.active{background:#19396b;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:white;border:1px solid #e2e7f0;border-radius:15px;padding:22px;box-shadow:0 5px 18px #14213d0b}
+.icon{font-size:35px;margin-bottom:14px}
+.card h3{margin-bottom:9px}
+.card p{color:#68738a;line-height:1.5;font-size:14px}
+.tag{display:inline-block;margin:15px 0;padding:6px 10px;border-radius:20px;background:#e6f7ed;color:#13743c;font-size:12px;font-weight:bold}
+.paid{background:#fff1d9;color:#9a5b00}
+.card button{display:block;width:100%;background:#19396b;color:white;margin-top:5px}
+.info{margin-top:40px;background:white;padding:25px;border-radius:15px;line-height:1.8}
+footer{text-align:center;padding:25px;background:#101d3a;color:white;margin-top:35px}
+.modal{display:none;position:fixed;inset:0;background:#0009;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:white;padding:28px;border-radius:15px;width:100%;max-width:380px}
+.modal-box input{width:100%;padding:13px;margin:10px 0;border:1px solid #ccd3df;border-radius:8px}
+.modal-box button{background:#19396b;color:white;width:100%;margin-top:8px}
+.close{background:#e9edf4!important;color:#172033!important}
+#message{margin-top:12px;color:#13743c}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🏆 RANKERS <span>ACADEMY</span></div>
+ <button class="login" onclick="openLogin()">Student Login</button>
+</header>
+
+<section class="hero">
+ <h1>Learn Today. Become a Ranker Tomorrow.</h1>
+ <p>Class 10 preparation made easier with expert teaching, video lessons, notes and chapter-wise tests.</p>
+ <button onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">Explore Courses →</button>
+</section>
+
+<main>
+ <h2 class="section-title" id="courses">Our Class 10 Courses</h2>
+ <p class="sub">Choose your subject and start learning.</p>
+
+ <div class="filters">
+  <button class="active" onclick="filterCourses('all',this)">All Courses</button>
+  <button onclick="filterCourses('free',this)">Free</button>
+  <button onclick="filterCourses('paid',this)">Paid</button>
+ </div>
+
+ <div class="grid" id="courseGrid">
+  <div class="card" data-type="paid">
+   <div class="icon">📐</div><h3>Mathematics</h3>
+   <p>Learn concepts, formulas and solve important board questions.</p>
+   <span class="tag paid">PAID COURSE</span>
+   <button onclick="enroll('Mathematics')">Explore Course</button>
+  </div>
+  <div class="card" data-type="free">
+   <div class="icon">🔬</div><h3>Science</h3>
+   <p>Physics, Chemistry and Biology with chapter-wise learning.</p>
+   <span class="tag">FREE COURSE</span>
+   <button onclick="enroll('Science')">Explore Course</button>
+  </div>
+  <div class="card" data-type="paid">
+   <div class="icon">🌍</div><h3>Social Science</h3>
+   <p>History, Geography, Political Science and Economics.</p>
+   <span class="tag paid">PAID COURSE</span>
+   <button onclick="enroll('Social Science')">Explore Course</button>
+  </div>
+  <div class="card" data-type="free">
+   <div class="icon">📚</div><h3>English</h3>
+   <p>Literature, grammar, writing skills and exam preparation.</p>
+   <span class="tag">FREE COURSE</span>
+   <button onclick="enroll('English')">Explore Course</button>
+  </div>
+ </div>
+
+ <section class="info">
+  <h2>Why Rankers Academy?</h2>
+  <p>✅ Class 10 focused learning</p>
+  <p>✅ Video lectures and study notes</p>
+  <p>✅ Chapter-wise practice tests</p>
+  <p>✅ Learn at your own pace</p>
+ </section>
+</main>
+
+<footer>© 2026 Rankers Academy | Class 10 Learning Platform</footer>
+
+<div class="modal" id="loginModal">
+ <div class="modal-box">
+  <h2>Student Login</h2>
+  <p>Welcome to Rankers Academy</p>
+  <input id="studentName" placeholder="Enter your name">
+  <input id="studentEmail" type="email" placeholder="Enter your email">
+  <button onclick="login()">Continue</button>
+  <button class="close" onclick="closeLogin()">Close</button>
+  <p id="message"></p>
+ </div>
+</div>
+
+<script>
+function filterCourses(type,btn){
+ document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ document.querySelectorAll('.card').forEach(card=>{
+  card.style.display=(type==='all'||card.dataset.type===type)?'block':'none';
+ });
+}
+function openLogin(){document.getElementById('loginModal').style.display='flex'}
+function closeLogin(){document.getElementById('loginModal').style.display='none'}
+function login(){
+ let name=document.getElementById('studentName').value.trim();
+ let email=document.getElementById('studentEmail').value.trim();
+ if(!name||!email){document.getElementById('message').textContent='Please enter your name and email.';return}
+ document.getElementById('message').textContent='Welcome, '+name+'! This is a login preview.';
+}
+function enroll(subject){
+ alert(subject+' course selected! Course lessons will be added in the next development step.');
+}
+</script>
+</body>
+</html>
